@@ -1,110 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hello! Plus 2 &amp; Gulliver's Travels</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f6f7fb;
-      color: #1c2434;
-      line-height: 1.5;
-    }
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 16px 20px;
-      position: sticky;
-      top: 0;
-    }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f6f7fb; color: #1c2434; line-height: 1.5; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 20px; position: sticky; top: 0; }
     .wrap { max-width: 1000px; margin: 0 auto; }
-    .top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     h1 { font-size: 18px; margin: 0; }
     .sub { font-size: 13px; color: #64748b; }
-    .pill {
-      background: #fce7f3;
-      color: #d91b7c;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: bold;
-    }
+    .pill { background: #fce7f3; color: #d91b7c; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: bold; }
     nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    button, select, input {
-      font-family: inherit;
-      font-size: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 7px 12px;
-      background: #ffffff;
-      color: #1c2434;
-    }
+    button, select, input { font-family: inherit; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 12px; background: #fff; color: #1c2434; }
     button { cursor: pointer; font-weight: bold; }
-    button.active, button.primary {
-      background: #d91b7c;
-      color: #ffffff;
-      border-color: #d91b7c;
-    }
+    button.active, button.primary { background: #d91b7c; color: #fff; border-color: #d91b7c; }
     main { padding: 20px; }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .q { border-top: 1px solid #e2e8f0; padding: 12px 0; }
     .q-title { font-weight: bold; margin-bottom: 8px; }
-    .opts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px;
-    }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
     .opt { text-align: left; font-weight: normal; }
     .opt.correct { background: #dcfce7; border-color: #15803d; color: #15803d; font-weight: bold; }
     .opt.wrong { background: #fee2e2; border-color: #b91c1c; color: #b91c1c; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .ok { color: #15803d; font-weight: bold; margin-top: 6px; font-size: 13px; }
     .bad { color: #b91c1c; font-weight: bold; margin-top: 6px; font-size: 13px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 8px;
-    }
-    .word {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 10px;
-      background: #f8fafc;
-      font-size: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .word { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; background: #f8fafc; font-size: 14px; }
     details { border-top: 1px solid #e2e8f0; padding: 10px 0; }
     summary { cursor: pointer; font-weight: bold; }
-    pre {
-      white-space: pre-wrap;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 13px;
-    }
+    pre { white-space: pre-wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -123,8 +52,13 @@
       <nav id="tabs"></nav>
     </div>
   </header>
-
   <main class="wrap" id="app"></main>
+  <script>
+    var ERRORS = [];
+    window.onerror = function (msg, src, line) {
+      ERRORS.push(msg + " (" + src + ":" + line + ")");
+    };
+  </script>
   <script src="data.js"></script>
   <script>
     var TABS = [
@@ -139,8 +73,8 @@
     ];
     var state = { tab: "vocab", unit: "", gUnit: "", exam: "", ans: {} };
     try {
-      var s = JSON.parse(localStorage.getItem("hp2_v6") || "null");
-      if (s && s.tab) state = s;
+      var saved = JSON.parse(localStorage.getItem("hp2_v7") || "null");
+      if (saved && saved.tab) state = saved;
     } catch (e) {}
 
     function el(tag, cls, txt) {
@@ -150,23 +84,23 @@
       return n;
     }
     function save() {
-      try { localStorage.setItem("hp2_v6", JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem("hp2_v7", JSON.stringify(state)); } catch (e) {}
     }
-    function score() {
+    function updateScore() {
       var k = Object.keys(state.ans).filter(function (x) { return x.indexOf("r_") === 0; });
       var ok = k.filter(function (x) { return state.ans[x] === true; }).length;
       document.getElementById("scorePill").textContent = "Score: " + ok + " / " + k.length;
     }
-    function pickBox(opts, val, fn) {
-      var sel = el("select");
+    function makeSel(opts, val, cb) {
+      var s = el("select");
       opts.forEach(function (v) {
         var o = el("option", "", v);
         o.value = v;
         if (v === val) o.selected = true;
-        sel.appendChild(o);
+        s.appendChild(o);
       });
-      sel.onchange = function () { fn(sel.value); };
-      return sel;
+      s.onchange = function () { cb(s.value); };
+      return s;
     }
     function addMCQ(box, list, pfx) {
       (list || []).forEach(function (it, i) {
@@ -175,12 +109,12 @@
         var grid = el("div", "opts");
         var pk = "p_" + pfx + "_" + i;
         var rk = "r_" + pfx + "_" + i;
-        var chosen = state.ans[pk];
+        var ch = state.ans[pk];
         it.o.forEach(function (opt, idx) {
           var cls = "opt";
-          if (chosen !== undefined) {
+          if (ch !== undefined) {
             if (idx === it.a) cls += " correct";
-            else if (idx === chosen) cls += " wrong";
+            else if (idx === ch) cls += " wrong";
           }
           var b = el("button", cls, String.fromCharCode(97 + idx) + ") " + opt);
           b.type = "button";
@@ -233,14 +167,14 @@
         b.onclick = function () { state.tab = p[0]; save(); draw(); };
         nav.appendChild(b);
       });
-      score();
+      updateScore();
       var app = document.getElementById("app");
       app.innerHTML = "";
       var D = window.DATA;
       if (!D) {
         var err = el("div", "card");
-        err.appendChild(el("div", "q-title", "data.js did not load"));
-        err.appendChild(el("div", "sub", "Check that data.js is in the main folder and starts with window.DATA = {"));
+        err.appendChild(el("div", "q-title", "Error loading data.js"));
+        err.appendChild(el("pre", "", ERRORS.length ? ERRORS.join("\n") : "window.DATA is undefined"));
         app.appendChild(err);
         return;
       }
@@ -252,18 +186,18 @@
       } else if (state.tab === "vocab") {
         var u = Object.keys(D.vocab);
         if (u.indexOf(state.unit) === -1) state.unit = u[0];
-        var bar = el("div", "toolbar");
-        bar.appendChild(el("strong", "", "Vocabulary"));
-        bar.appendChild(pickBox(u, state.unit, function (v) { state.unit = v; save(); draw(); }));
-        c.appendChild(bar);
+        var b1 = el("div", "toolbar");
+        b1.appendChild(el("strong", "", "Vocabulary"));
+        b1.appendChild(makeSel(u, state.unit, function (v) { state.unit = v; save(); draw(); }));
+        c.appendChild(b1);
         addMCQ(c, D.vocab[state.unit], "v_" + state.unit);
       } else if (state.tab === "grammar") {
         var gu = Object.keys(D.grammar.units);
         if (gu.indexOf(state.gUnit) === -1) state.gUnit = gu[0];
-        var bar2 = el("div", "toolbar");
-        bar2.appendChild(el("strong", "", "Grammar"));
-        bar2.appendChild(pickBox(gu, state.gUnit, function (v) { state.gUnit = v; save(); draw(); }));
-        c.appendChild(bar2);
+        var b2 = el("div", "toolbar");
+        b2.appendChild(el("strong", "", "Grammar"));
+        b2.appendChild(makeSel(gu, state.gUnit, function (v) { state.gUnit = v; save(); draw(); }));
+        c.appendChild(b2);
         addMCQ(c, D.grammar.units[state.gUnit].mcq, "gm_" + state.gUnit);
         addFill(c, D.grammar.units[state.gUnit].fill, "gf_" + state.gUnit);
       } else if (state.tab === "novel") {
@@ -277,10 +211,10 @@
       } else if (state.tab === "exams") {
         var ex = Object.keys(D.exams);
         if (ex.indexOf(state.exam) === -1) state.exam = ex[0];
-        var bar3 = el("div", "toolbar");
-        bar3.appendChild(el("strong", "", "General Exams"));
-        bar3.appendChild(pickBox(ex, state.exam, function (v) { state.exam = v; save(); draw(); }));
-        c.appendChild(bar3);
+        var b3 = el("div", "toolbar");
+        b3.appendChild(el("strong", "", "General Exams"));
+        b3.appendChild(makeSel(ex, state.exam, function (v) { state.exam = v; save(); draw(); }));
+        c.appendChild(b3);
         addMCQ(c, D.exams[state.exam], "ex_" + state.exam);
       } else if (state.tab === "listening") {
         D.listening.forEach(function (x) {
@@ -296,18 +230,3 @@
           d.open = true;
           d.appendChild(el("summary", "", x.title));
           d.appendChild(el("p", "", x.text));
-          c.appendChild(d);
-             } else {
-        c.appendChild(el("pre", "", D.answerkey));
-          app.appendChild(c);
-        document.getElementById("resetBtn").onclick = function () {
-      state.ans = {};
-      save();
-      draw();
-    };
-    draw();
-  </script>
-</body>
-</html>
-
-  
