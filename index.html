@@ -223,8 +223,14 @@
           d.appendChild(el("summary", "", x.title));
           d.appendChild(el("p", "", x.text));
           c.appendChild(d);
-       else if (state.tab === "paragraphs") {
-        D.paragraphs.forEach(function (x) {
+                  D.listening.forEach(function (x) {
+          var d = el("details");
+          d.open = true;
+          d.appendChild(el("summary", "", x.title));
+          d.appendChild(el("p", "", x.text));
+          c.appendChild(d);
+      } else if (state.tab === "paragraphs") {
+       D.paragraphs.forEach(function (x) {
           var d = el("details");
           d.open = true;
           d.appendChild(el("summary", "", x.title));
