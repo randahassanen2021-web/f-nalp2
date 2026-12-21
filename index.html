@@ -1,91 +1,277 @@
-window.DATA = {
-  wordlist: [
-    "teachers","teens","traditions","classmates","health","pen pal","Ancient Egypt","impact",
-    "cafeteria","continent","engines","rules","boarding pass","issues","fantastic","gliders",
-    "artist","average","active","workout","built environment","security","experience","global",
-    "hand luggage","technology","informal","education","arrivals","construction","laboratories","confident",
-    "hobbies","movements","impressive","chess","society","wellbeing","jokes","biplane",
-    "art","aviation","gate","worry","presents","system","coast","slightly",
-    "art club","join","survey","formation","fuel","business","curious","focus","terminal","dust",
-    "stress","opportunities","lifestyle","airline","annual","problem","balance","tropical",
-    "departure","customs","fitness","expert","after-school club","blame","rainfall","common area",
-    "students","interests","generous","masterpieces","release","renewable","semester","author",
-    "population","routes","photography","information","hot-air balloon","check-in","leaflet","climate change",
-    "president","breathe","exercise","stereotypes","service","regions","science","solar power",
-    "crowded","border","culture","negative","enthusiastic","goods","progress","improve",
-    "habit","seaports","serious","gallery","online","volunteer","air travel","competition",
-    "sailor","official","virtual reality","trust","announcement"
-  ],
-  vocab: {
-    "Unit 1 - School life": [
-      { q: "Good ( ... ) helps people learn and grow.", o: ["cafeteria", "education", "experiment", "art studio"], a: 1 },
-      { q: "Computers can ( ... ) the way we study.", o: ["do", "care", "learn", "organize"], a: 3 },
-      { q: "The lion is a very ( ... ) animal.", o: ["solar", "powerful", "weak", "curious"], a: 1 },
-      { q: "She speaks English well, ( ... ) when she gives a speech.", o: ["especially", "happily", "sadly", "lately"], a: 0 },
-      { q: "Teachers use ( ... ) to help students learn.", o: ["cafeteria", "digital tools", "basketball court", "gym"], a: 1 },
-      { q: "We can ( ... ) with friends through messages.", o: ["write", "communicate", "make", "experiment"], a: 1 },
-      { q: "Online learning can ( ... ) lessons for each student.", o: ["personalize", "come", "improve", "imagine"], a: 0 },
-      { q: "Amal never tells lies. She is very ( ... ).", o: ["untrue", "reliable", "enthusiastic", "false"], a: 1 },
-      { q: "She likes to study alone because she is ( ... ).", o: ["curious", "independent", "cheerful", "imaginative"], a: 1 },
-      { q: "Reading books adds to your ( ... ).", o: ["cafeteria", "knowledge", "art studio", "experiment"], a: 1 },
-      { q: "Many schools use ( ... ) for lessons.", o: ["opportunities", "online platforms", "sports field", "gym"], a: 1 },
-      { q: "The program gives many ( ... ) to learn new skills.", o: ["people", "opportunities", "courts", "students"], a: 1 },
-      { q: "The book is now ( ... ) in the library.", o: ["available", "expensive", "cheap", "active"], a: 0 },
-      { q: "The school will ( ... ) a big event next month.", o: ["go", "learn", "cost", "host"], a: 3 },
-      { q: "Students meet on a ( ... ) basis to practice.", o: ["late", "regular", "patient", "volunteer"], a: 1 },
-      { q: "We must ( ... ) the class trip to the museum.", o: ["organize", "study", "learn", "pass"], a: 0 },
-      { q: "Going to a/an ( ... ) is common for most children.", o: ["change", "normal school", "global climate", "experiment"], a: 1 },
-      { q: "Schools ( ... ) books to students for homework.", o: ["study", "learn", "buy", "provide"], a: 3 },
-      { q: "You need to fill out an ( ... ) to join.", o: ["cafeteria", "application form", "basketball court", "volunteer"], a: 1 },
-      { q: "The project helped students make new ( ... ).", o: ["activities", "cafeterias", "connections", "global climate"], a: 2 },
-      { q: "Internet ( ... ) allow people to meet online.", o: ["solar power", "online platforms", "gym", "basketball"], a: 1 },
-      { q: "She is good ( ... ) at solving math problems.", o: ["especially", "quickly", "happily", "sadly"], a: 0 },
-      { q: "A strong internet signal is very ( ... ).", o: ["reliable", "clever", "active", "worried"], a: 0 },
-      { q: "He will ( ... ) a science club for his friends.", o: ["organize", "go", "play", "do"], a: 0 },
-      { q: "You can study anytime if lessons are ( ... ) online.", o: ["quick", "available", "clever", "fast"], a: 1 },
-      { q: "Teachers can ( ... ) extra help for students.", o: ["learn", "sell", "buy", "provide"], a: 3 },
-      { q: "The ( ... ) helps students learn faster.", o: ["cafeterias", "digital tools", "sports field", "gyms"], a: 1 },
-      { q: "The new ( ... ) in the gym helps us train better.", o: ["energy", "equipment", "volunteer", "curiosity"], a: 1 },
-      { q: "The play will be shown in the ( ... ).", o: ["drama studio", "cafeteria", "science lab", "sports field"], a: 0 },
-      { q: "Football is a/an ( ... ) sport.", o: ["indoor", "private", "special", "outdoor"], a: 3 },
-      { q: "I want to ( ... ) my English speaking skills.", o: ["invent", "attend", "reduce", "improve"], a: 3 },
-      { q: "A good teacher shares both experience and ( ... ).", o: ["knowledge", "cafeteria", "imagination", "sports field"], a: 0 },
-      { q: "Filling out a/an ( ... ) is the first step in joining the club.", o: ["sport", "application form", "basketball", "game"], a: 1 },
-      { q: "Children have natural ( ... ) about animals.", o: ["curiosity", "cafeteria", "court", "experiment"], a: 0 },
-      { q: "She is a/an ( ... ) teacher with many years of work.", o: ["inexperienced", "experienced", "solar", "free"], a: 1 },
-      { q: "I enjoy coming to school because all our teachers are ( ... ) and friendly.", o: ["impatient", "unkind", "lazy", "enthusiastic"], a: 3 },
-      { q: "Our school building is very big and our classrooms are ( ... ) and modern.", o: ["ancient", "old", "dark", "bright"], a: 3 },
-      { q: "Our school has an art studio, a drama studio, and a fantastic science ( ... ).", o: ["cafeteria", "laboratory", "studio", "playground"], a: 1 },
-      { q: "I really enjoy all the different ( ... ) I can study at school.", o: ["subjects", "sports", "rooms", "breaks"], a: 0 },
-      { q: "I like our school and the classes are never ( ... ).", o: ["interesting", "boring", "nice", "good"], a: 1 },
-      { q: "In social ( ... ), we learned about our history.", o: ["books", "schools", "studies", "classes"], a: 2 },
-      { q: "Renewable ( ... ) never runs out.", o: ["climate", "weather", "subject", "energy"], a: 3 },
-      { q: "At school, I ( ... ) a project about pollution.", o: ["went", "played", "did", "made"], a: 2 },
-      { q: "I made a stove out of a ( ... ) box!", o: ["newspaper", "energy", "class", "pizza"], a: 3 },
-      { q: "( ... ) power comes from the sun.", o: ["Still", "Solar", "Social", "Sad"], a: 1 },
-      { q: "The students went to the ( ... ) to paint pictures.", o: ["gym", "art studio", "sports field", "cafeteria"], a: 1 },
-      { q: "The school team plays matches on the ( ... ).", o: ["science lab", "cafeteria", "basketball court", "class"], a: 2 },
-      { q: "The microscope is a piece of ( ... ) used in science.", o: ["cafeteria", "equipment", "studio", "imagination"], a: 1 },
-      { q: "We practice acting in the ( ... ).", o: ["science lab", "art studio", "cafeteria", "drama studio"], a: 3 },
-      { q: "Students use computers in the ( ... ).", o: ["technology room", "cafeteria", "basketball court", "common area"], a: 0 }
-    ],
-    "Unit 2 - Health and Wellbeing": [
-      { q: "The children were very ( ... ) about the school trip.", o: ["sleepy", "excited", "clever", "active"], a: 1 },
-      { q: "She was ( ... ) about her sick friend.", o: ["good", "tall", "fine", "concerned"], a: 3 },
-      { q: "People celebrate their ( ... ) with songs and dances.", o: ["exams", "traditions", "sports field", "curiosity"], a: 1 },
-      { q: "Every country has its own ( ... ).", o: ["national dish", "cafeteria", "experiment", "imagination"], a: 0 },
-      { q: "Weddings and birthdays are special ( ... ).", o: ["cafeterias", "occasions", "dishes", "holidays"], a: 1 },
-      { q: "Farmers ( ... ) vegetables for the market.", o: ["produce", "eat", "buy", "sell"], a: 0 },
-      { q: "The cook followed the ( ... ) to make the cake.", o: ["cafeteria", "recipe", "restaurant", "birthday"], a: 1 },
-      { q: "Tomatoes and milk are healthy ( ... ).", o: ["dishes", "breakfast", "dinner", "ingredients"], a: 3 },
-      { q: "People live together in a/an ( ... ).", o: ["cafeteria", "society", "experiment", "activity"], a: 1 },
-      { q: "The leaflet had a ( ... ) of healthy food choices.", o: ["wide range", "cafeteria", "imagination", "restaurant"], a: 0 },
-      { q: "Daily life can get busy with school, homework, clubs, and ( ... ).", o: ["plates", "plants", "chores", "planets"], a: 2 },
-      { q: "Sometimes it can ( ... ) as if there isn't enough time to think about health.", o: ["feel", "fall", "finish", "fill"], a: 0 },
-      { q: "If you start good ( ... ) when you are young, it is easier to keep doing them as you get older.", o: ["hits", "helps", "hats", "habits"], a: 3 },
-      { q: "She joined a yoga class to ( ... ) her stress.", o: ["grow", "overcome", "increase", "see"], a: 1 },
-      { q: "The doctor offered good health ( ... ).", o: ["field", "nurse", "imagination", "advice"], a: 3 },
-      { q: "The coach told the team to take one ( ... ) at a time.", o: ["goal", "step", "imagination", "playground"], a: 1 },
-      { q: "You can ( ... ) the game with your classmates.", o: ["join in", "go", "come", "make"], a: 0 },
-      { q: "People need to ( ... ) air to live.", o: ["make", "invent", "breathe", "pollute"], a: 2 },
-      { q: "The runners will ( ... ) in the race.", o: ["complete", "compete", "grow", "do"], a: 1 },
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello! Plus 2 &amp; Gulliver's Travels</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      color: #1c2434;
+      line-height: 1.5;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { font-size: 18px; margin: 0; }
+    .sub { font-size: 13px; color: #64748b; }
+    .pill {
+      background: #fce7f3;
+      color: #d91b7c;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    button, select, input {
+      font-family: inherit;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      background: #ffffff;
+      color: #1c2434;
+    }
+    button { cursor: pointer; font-weight: bold; }
+    button.active, button.primary {
+      background: #d91b7c;
+      color: #ffffff;
+      border-color: #d91b7c;
+    }
+    main { padding: 20px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .q { border-top: 1px solid #e2e8f0; padding: 12px 0; }
+    .q-title { font-weight: bold; margin-bottom: 8px; }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+    .opt { text-align: left; font-weight: normal; }
+    .opt.correct { background: #dcfce7; border-color: #15803d; color: #15803d; font-weight: bold; }
+    .opt.wrong { background: #fee2e2; border-color: #b91c1c; color: #b91c1c; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ok { color: #15803d; font-weight: bold; margin-top: 6px; font-size: 13px; }
+    .bad { color: #b91c1c; font-weight: bold; margin-top: 6px; font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .word {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      font-size: 14px;
+    }
+    details { border-top: 1px solid #e2e8f0; padding: 10px 0; }
+    summary { cursor: pointer; font-weight: bold; }
+    pre {
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h1>Hello! Plus 2 &amp; Gulliver's Travels</h1>
+          <div class="sub">Prep 2 - First Term - Final Revision</div>
+        </div>
+        <div class="row">
+          <span class="pill" id="scorePill">Score: 0 / 0</span>
+          <button type="button" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <nav id="tabs"></nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="app"></main>
+
+  <script src="data.js"></script>
+  <script>
+    const TABS = [
+      ["wordlist", "Word List"],
+      ["vocab", "Vocabulary"],
+      ["grammar", "Grammar"],
+      ["novel", "Gulliver's Travels"],
+      ["exams", "General Exams"],
+      ["listening", "Listening Texts"],
+      ["paragraphs", "Paragraphs"],
+      ["answerkey", "Answer Key"]
+    ];
+
+    const STORE_KEY = "hp2_rev_v5";
+    const state = { tab: "vocab", unit: "", gUnit: "", exam: "", answers: {} };
+
+    try 
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        Object.assign(state, saved);
+        if (!state.answers || typeof state.answers !== "object") state.answers = {};
+          catch (e) {}
+    function el(tag, cls, txt) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt !== undefined) n.textContent = txt;
+      return n;
+      function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateScore();
+    function updateScore() {
+      const keys = Object.keys(state.answers).filter(function (k) { return k.startsWith("res_"); });
+      const right = keys.filter(function (k) { return state.answers[k] === true; }).length;
+      document.getElementById("scorePill").textContent = "Score: " + right + " / " + keys.length;
+        function renderTabs() {
+      const nav = document.getElementById("tabs");
+      nav.innerHTML = "";
+      TABS.forEach(function (pair) {
+        const b = el("button", state.tab === pair.at(0) ? "active" : "", pair.at(1));
+        b.type = "button";
+        b.onclick = function () { state.tab = pair.at(0); save(); render(); };
+        nav.appendChild(b);
+        function makeSelect(options, current, onChange) {
+      const sel = el("select");
+      options.forEach(function (opt) {
+        const o = el("option", "", opt);
+        o.value = opt;
+        if (opt === current) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.onchange = function () { onChange(sel.value); };
+      return sel;
+        function appendMCQs(box, items, prefix) {
+      (items || []).forEach(function (item, i) {
+        const q = el("div", "q");
+        q.appendChild(el("div", "q-title", (i + 1) + ". " + item.q));
+        const opts = el("div", "opts");
+        const pk = "pick_" + prefix + "_" + i;
+        const rk = "res_" + prefix + "_" + i;
+        const picked = state.answers[pk];
+        item.o.forEach(function (choice, idx) {
+          let cls = "opt";
+          if (picked !== undefined) {
+            if (idx === item.a) cls += " correct";
+            else if (idx === picked) cls += " wrong";
+                    const btn = el("button", cls, String.fromCharCode(97 + idx) + ") " + choice);
+          btn.type = "button";
+          btn.onclick = function () {
+            state.answers[pk] = idx;
+            state.answers[rk] = idx === item.a;
+            save();
+            render();
+                opts.appendChild(btn);
+              q.appendChild(opts);
+        box.appendChild(q);
+        function appendFills(box, items, prefix) {
+      (items || []).forEach(function (item, i) {
+        const q = el("div", "q");
+        q.appendChild(el("div", "q-title", (i + 1) + ". " + item.q));
+        const row = el("div", "row");
+        const vk = "val_" + prefix + "_" + i;
+        const rk = "res_f_" + prefix + "_" + i;
+        const inp = el("input");
+        inp.type = "text";
+        inp.placeholder = "Type your answer";
+        inp.value = state.answers[vk] || "";
+        const chk = el("button", "primary", "Check");
+        chk.type = "button";
+        chk.onclick = function () {
+          const val = inp.value.trim();
+          state.answers[vk] = val;
+          state.answers[rk] = val.toLowerCase() === item.a.trim().toLowerCase();
+          save();
+          render();
+              row.appendChild(inp);
+        row.appendChild(chk);
+        q.appendChild(row);
+        if (state.answers[rk] === true) q.appendChild(el("div", "ok", "Correct: " + item.a));
+        else if (state.answers[rk] === false) q.appendChild(el("div", "bad", "Expected: " + item.a));
+        box.appendChild(q);
+    function render() {
+      const app = document.getElementById("app");
+      app.innerHTML = "";
+      renderTabs();
+      updateScore();
+
+      if (!window.DATA) {
+        const c = el("div", "card");
+        c.appendChild(el("div", "q-title", "data.js not loaded yet."));
+        c.appendChild(el("div", "sub", "Create data.js next to index.html starting with: window.DATA = {"));
+        app.appendChild(c);
+        return;
+            const D = window.DATA;
+      if (state.tab === "wordlist") {
+        const c = el("div", "card");
+        const bar = el("div", "toolbar");
+        bar.appendChild(el("strong", "", "The Most Important Vocabulary"));
+        const s = el("input");
+        s.type = "text";
+        s.placeholder = "Filter words...";
+        const g = el("div", "grid");
+        function draw(q) {
+          g.innerHTML = "";
+          D.wordlist.filter(function (w) { return w.toLowerCase().includes(q); })
+            .forEach(function (w) { g.appendChild(el("div", "word", w)); });
+        }
+        s.oninput = function () { draw(s.value.toLowerCase()); };
+        bar.appendChild(s);
+        c.appendChild(bar);
+        c.appendChild(g);
+        draw("");
+        app.appendChild(c);
+      } else if (state.tab === "vocab") {
+        const units = Object.keys(D.vocab);
+        if (!units.includes(state.unit)) state.unit = units.at(0);
+        const c = el("div", "card");
+        const bar = el("div", "toolbar");
+        bar.appendChild(el("strong", "", "Vocabulary Exercises"));
+        bar.appendChild(makeSelect(units, state.unit, function (v) { state.unit = v; save(); render(); }));
+        c.appendChild(bar);
+        appendMCQs(c, D.vocab[state.unit], "v_" + state.unit);
+        app.appendChild(c);
+      } else if (state.tab === "grammar") {
+        const units = Object.keys(D.grammar.units);
+        if (!units.includes(state.gUnit)) state.gUnit = units.at(0);
+        const nc = el("div", "card");
+        nc.appendChild(el("strong", "", "Grammar Summary"));
+        const ul = el("ul");
+        D.grammar.notes.forEach(function (n) { ul.appendChild(el("li", "", n)); });
