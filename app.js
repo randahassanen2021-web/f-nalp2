@@ -93,9 +93,7 @@ function addFill(box, list, pfx) {
     if (state.ans[rk] === true) q.appendChild(el("div", "ok", "Correct: " + it.a));
     if (state.ans[rk] === false) q.appendChild(el("div", "bad", "Expected: " + it.a));
     box.appendChild(q);
-  });
-}
-function draw() {
+  });function draw() {
   var nav = document.getElementById("tabs");
   nav.innerHTML = "";
   TABS.forEach(function (p) {
