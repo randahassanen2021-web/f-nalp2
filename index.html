@@ -147,3 +147,132 @@ render();
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello! Plus 2 &amp; Gulliver's Travels - Final Revision</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #f6f7fb; color: #1c2434; line-height: 1.5; }
+  header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 18px; position: sticky; top: 0; z-index: 5; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 18px; margin: 0; }
+  .sub { font-size: 12px; color: #64748b; }
+  .pill { background: #fce7f3; color: #d91b7c; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: bold; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  button, select, input { font-family: inherit; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 12px; background: #fff; color: #1c2434; }
+  button { cursor: pointer; font-weight: bold; }
+  button.active, button.primary { background: #d91b7c; color: #fff; border-color: #d91b7c; }
+  main { padding: 18px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .q { border-top: 1px solid #e2e8f0; padding: 12px 0; }
+  .q:first-child { border-top: 0; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
+  .opt { text-align: left; font-weight: normal; }
+  .ok { background: #dcfce7; border-color: #15803d; color: #15803d; font-weight: bold; }
+  .bad { background: #fee2e2; border-color: #b91c1c; color: #b91c1c; font-weight: bold; }
+  .fb-ok { color: #15803d; font-size: 13px; font-weight: bold; margin-top: 6px; }
+  .fb-bad { color: #b91c1c; font-size: 13px; font-weight: bold; margin-top: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+  .word { border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; background: #f8fafc; font-size: 14px; }
+  details { border-top: 1px solid #e2e8f0; padding: 9px 0; }
+  details:first-child { border-top: 0; }
+  summary { cursor: pointer; font-weight: bold; }
+  h3 { margin: 14px 0 6px; font-size: 15px; color: #d91b7c; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Hello! Plus 2 &amp; Gulliver's Travels</h1>
+        <div class="sub">Prep 2 - First Term - Final Revision (English Only)</div>
+      </div>
+      <div class="row" style="margin-top:0">
+        <span class="pill" id="score">Score: 0 / 0</span>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </div>
+    <nav id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<script>
+var SHEET = {
+  words: [
+    "teachers","teens","traditions","classmates","health","pen pal","Ancient Egypt","impact",
+    "cafeteria","continent","engines","rules","boarding pass","issues","fantastic","gliders",
+    "artist","average","active","workout","built environment","security","experience","global",
+    "hand luggage","technology","informal","education","arrivals","construction","laboratories","confident",
+    "hobbies","movements","impressive","chess","society","wellbeing","jokes","biplane",
+    "art","aviation","gate","worry","presents","system","coast","slightly",
+    "art club","join","survey","formation","fuel","business","curious","focus","terminal","dust",
+    "stress","opportunities","lifestyle","airline","annual","problem","balance","tropical",
+    "departure","customs","fitness","expert","after-school club","blame","rainfall","common area",
+    "students","interests","generous","masterpieces","release","renewable","semester","author",
+    "population","routes","photography","information","hot-air balloon","check-in","leaflet","climate change",
+    "president","breathe","exercise","stereotypes","service","regions","science","solar power",
+    "crowded","border","culture","negative","enthusiastic","goods","progress","improve",
+    "habit","seaports","serious","gallery","online","volunteer","air travel","competition",
+    "sailor","official","virtual reality","trust","announcement"
+  ],
+  vocab: {
+    "Unit 1 - School life": [
+      { q: "Good ( ... ) helps people learn and grow.", o: ["cafeteria","education","experiment","art studio"], a: 1 },
+      { q: "Computers can ( ... ) the way we study.", o: ["do","care","learn","organize"], a: 3 },
+      { q: "The lion is a very ( ... ) animal.", o: ["solar","powerful","weak","curious"], a: 1 },
+      { q: "She speaks English well, ( ... ) when she gives a speech.", o: ["especially","happily","sadly","lately"], a: 0 },
+      { q: "Teachers use ( ... ) to help students learn.", o: ["cafeteria","digital tools","basketball court","gym"], a: 1 },
+      { q: "We can ( ... ) with friends through messages.", o: ["write","communicate","make","experiment"], a: 1 },
+      { q: "Online learning can ( ... ) lessons for each student.", o: ["personalize","come","improve","imagine"], a: 0 },
+      { q: "Amal never tells lies. She is very ( ... ).", o: ["untrue","reliable","enthusiastic","false"], a: 1 },
+      { q: "She likes to study alone because she is ( ... ).", o: ["curious","independent","cheerful","imaginative"], a: 1 },
+      { q: "Reading books adds to your ( ... ).", o: ["cafeteria","knowledge","art studio","experiment"], a: 1 }
+    ],
+    "Unit 2 - Health and Wellbeing": [
+      { q: "The children were very ( ... ) about the school trip.", o: ["sleepy","excited","clever","active"], a: 1 },
+      { q: "She was ( ... ) about her sick friend.", o: ["good","tall","fine","concerned"], a: 3 },
+      { q: "People celebrate their ( ... ) with songs and dances.", o: ["exams","traditions","sports field","curiosity"], a: 1 },
+      { q: "Every country has its own ( ... ).", o: ["national dish","cafeteria","experiment","imagination"], a: 0 },
+      { q: "Weddings and birthdays are special ( ... ).", o: ["cafeterias","occasions","dishes","holidays"], a: 1 },
+      { q: "Farmers ( ... ) vegetables for the market.", o: ["produce","eat","buy","sell"], a: 0 },
+      { q: "The cook followed the ( ... ) to make the cake.", o: ["cafeteria","recipe","restaurant","birthday"], a: 1 },
+      { q: "Tomatoes and milk are healthy ( ... ).", o: ["dishes","breakfast","dinner","ingredients"], a: 3 },
+      { q: "People live together in a/an ( ... ).", o: ["cafeteria","society","experiment","activity"], a: 1 },
+      { q: "The leaflet had a ( ... ) of healthy food choices.", o: ["wide range","cafeteria","imagination","restaurant"], a: 0 }
+    ],
+    "Unit 3 - Me and my world": [
+      { q: "Do you ( ... ) with your teacher's idea?", o: ["reply","give","agree","understand"], a: 2 },
+      { q: "Sometimes children ( ... ) with each other about games.", o: ["play","disagree","shape","develop"], a: 1 },
+      { q: "We learn about countries and maps in ( ... ) class.", o: ["customs","geography","stereotype","gallery"], a: 1 },
+      { q: "A small hill is not as tall as a ( ... ).", o: ["mountain","street","detail","canal"], a: 0 },
+      { q: "Fatma's ( ... ) is very kind and funny.", o: ["gallery","profile","culture","personality"], a: 3 },
+      { q: "( ... ), lions live in Africa.", o: ["in addition","hill","president","relaxed"], a: 0 },
+      { q: "The USA is big; ( ... ), Egypt is smaller.", o: ["stereotype","common","in contrast","gallery"], a: 2 },
+      { q: "Every country has its own food and ( ... ).", o: ["geography","customs","coast","profile"], a: 1 },
+      { q: "People can ( ... ) new skills if they practice.", o: ["obvious","separate","develop","stereotype"], a: 2 },
+      { q: "The Alps are ( ... ) with tall mountains.", o: ["personal","mountainous areas","extreme","president"], a: 1 }
+    ],
+    "Unit 4 - Let's explore": [
+      { q: "The museum showed beautiful ( ... ) by famous artists.", o: ["directions","paintings","climates","customs"], a: 1 },
+      { q: "The Mona Lisa and the Starry Night are famous ( ... ).", o: ["masterpieces","seasons","industries","borders"], a: 0 },
+      { q: "Some rich people are art ( ... ) who buy expensive works.", o: ["collectors","presidents","profiles","climates"], a: 0 },
+      { q: "The science center held special ( ... ) of space photos.", o: ["exhibitions","borders","hobbies","capitals"], a: 0 },
+      { q: "Old gold and jewels are considered ( ... ) of history.", o: ["industries","personalities","jokes","treasures"], a: 3 },
+      { q: "Talking to friends is a form of ( ... ).", o: ["communication","mountain","stereotype","construction"], a: 0 },
+      { q: "English, Arabic, and Chinese are all types of ( ... ).", o: ["spoken language","galleries","oceans","industries"], a: 0 },
+      { q: "In summer, the ( ... ) is often hot and sunny.", o: ["president","temperature","detail","direction"], a: 1 },
+      { q: "Rembrandt was a famous ( ... ). His paintings are wonderful.", o: ["musician","player","painter","scientist"], a: 2 },
+      { q: "Factories ( ... ) cars, clothes, and other goods.", o: ["manufacture","relax","disagree","present"], a: 0 }
+    ],
+    "Unit 5 - Air Travel": [
+      { q: "Travelers put their bags in a ( ... ) at the airport.", o: ["plastic tray","conditions","invention","staff"], a: 0 },
+      { q: "The guard checked my bag with a ( ... ).", o: ["popular","metal detector","carbon","success"], a: 1 },
+      { q: "Bags go through a/an ( ... ) to check inside.", o: ["scientist","x-ray machine","passengers","staff"], a: 1 },
+      { q: "The teacher gave clear ( ... ) to the class.", o: ["competition","century","instructions","location"], a: 2 },
