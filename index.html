@@ -125,10 +125,9 @@
   </header>
 
   <main class="wrap" id="app"></main>
-
   <script src="data.js"></script>
   <script>
-    const TABS = [
+    var TABS = [
       ["wordlist", "Word List"],
       ["vocab", "Vocabulary"],
       ["grammar", "Grammar"],
@@ -138,140 +137,177 @@
       ["paragraphs", "Paragraphs"],
       ["answerkey", "Answer Key"]
     ];
+    var state = { tab: "vocab", unit: "", gUnit: "", exam: "", ans: {} };
+    try {
+      var s = JSON.parse(localStorage.getItem("hp2_v6") || "null");
+      if (s && s.tab) state = s;
+    } catch (e) {}
 
-    const STORE_KEY = "hp2_rev_v5";
-    const state = { tab: "vocab", unit: "", gUnit: "", exam: "", answers: {} };
-
-    try 
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      if (saved && typeof saved === "object") {
-        Object.assign(state, saved);
-        if (!state.answers || typeof state.answers !== "object") state.answers = {};
-          catch (e) {}
     function el(tag, cls, txt) {
-      const n = document.createElement(tag);
+      var n = document.createElement(tag);
       if (cls) n.className = cls;
-      if (txt !== undefined) n.textContent = txt;
+      if (txt !== undefined) n.textContent = String(txt);
       return n;
-      function save() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
-      updateScore();
-    function updateScore() {
-      const keys = Object.keys(state.answers).filter(function (k) { return k.startsWith("res_"); });
-      const right = keys.filter(function (k) { return state.answers[k] === true; }).length;
-      document.getElementById("scorePill").textContent = "Score: " + right + " / " + keys.length;
-        function renderTabs() {
-      const nav = document.getElementById("tabs");
-      nav.innerHTML = "";
-      TABS.forEach(function (pair) {
-        const b = el("button", state.tab === pair.at(0) ? "active" : "", pair.at(1));
-        b.type = "button";
-        b.onclick = function () { state.tab = pair.at(0); save(); render(); };
-        nav.appendChild(b);
-        function makeSelect(options, current, onChange) {
-      const sel = el("select");
-      options.forEach(function (opt) {
-        const o = el("option", "", opt);
-        o.value = opt;
-        if (opt === current) o.selected = true;
+    }
+    function save() {
+      try { localStorage.setItem("hp2_v6", JSON.stringify(state)); } catch (e) {}
+    }
+    function score() {
+      var k = Object.keys(state.ans).filter(function (x) { return x.indexOf("r_") === 0; });
+      var ok = k.filter(function (x) { return state.ans[x] === true; }).length;
+      document.getElementById("scorePill").textContent = "Score: " + ok + " / " + k.length;
+    }
+    function pickBox(opts, val, fn) {
+      var sel = el("select");
+      opts.forEach(function (v) {
+        var o = el("option", "", v);
+        o.value = v;
+        if (v === val) o.selected = true;
         sel.appendChild(o);
       });
-      sel.onchange = function () { onChange(sel.value); };
+      sel.onchange = function () { fn(sel.value); };
       return sel;
-        function appendMCQs(box, items, prefix) {
-      (items || []).forEach(function (item, i) {
-        const q = el("div", "q");
-        q.appendChild(el("div", "q-title", (i + 1) + ". " + item.q));
-        const opts = el("div", "opts");
-        const pk = "pick_" + prefix + "_" + i;
-        const rk = "res_" + prefix + "_" + i;
-        const picked = state.answers[pk];
-        item.o.forEach(function (choice, idx) {
-          let cls = "opt";
-          if (picked !== undefined) {
-            if (idx === item.a) cls += " correct";
-            else if (idx === picked) cls += " wrong";
-                    const btn = el("button", cls, String.fromCharCode(97 + idx) + ") " + choice);
-          btn.type = "button";
-          btn.onclick = function () {
-            state.answers[pk] = idx;
-            state.answers[rk] = idx === item.a;
+    }
+    function addMCQ(box, list, pfx) {
+      (list || []).forEach(function (it, i) {
+        var q = el("div", "q");
+        q.appendChild(el("div", "q-title", (i + 1) + ". " + it.q));
+        var grid = el("div", "opts");
+        var pk = "p_" + pfx + "_" + i;
+        var rk = "r_" + pfx + "_" + i;
+        var chosen = state.ans[pk];
+        it.o.forEach(function (opt, idx) {
+          var cls = "opt";
+          if (chosen !== undefined) {
+            if (idx === it.a) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+          }
+          var b = el("button", cls, String.fromCharCode(97 + idx) + ") " + opt);
+          b.type = "button";
+          b.onclick = function () {
+            state.ans[pk] = idx;
+            state.ans[rk] = (idx === it.a);
             save();
-            render();
-                opts.appendChild(btn);
-              q.appendChild(opts);
+            draw();
+          };
+          grid.appendChild(b);
+        });
+        q.appendChild(grid);
         box.appendChild(q);
-        function appendFills(box, items, prefix) {
-      (items || []).forEach(function (item, i) {
-        const q = el("div", "q");
-        q.appendChild(el("div", "q-title", (i + 1) + ". " + item.q));
-        const row = el("div", "row");
-        const vk = "val_" + prefix + "_" + i;
-        const rk = "res_f_" + prefix + "_" + i;
-        const inp = el("input");
+      });
+    }
+    function addFill(box, list, pfx) {
+      (list || []).forEach(function (it, i) {
+        var q = el("div", "q");
+        q.appendChild(el("div", "q-title", (i + 1) + ". " + it.q));
+        var row = el("div", "row");
+        var vk = "v_" + pfx + "_" + i;
+        var rk = "r_f_" + pfx + "_" + i;
+        var inp = el("input");
         inp.type = "text";
-        inp.placeholder = "Type your answer";
-        inp.value = state.answers[vk] || "";
-        const chk = el("button", "primary", "Check");
-        chk.type = "button";
-        chk.onclick = function () {
-          const val = inp.value.trim();
-          state.answers[vk] = val;
-          state.answers[rk] = val.toLowerCase() === item.a.trim().toLowerCase();
+        inp.placeholder = "Type answer";
+        inp.value = state.ans[vk] || "";
+        var btn = el("button", "primary", "Check");
+        btn.type = "button";
+        btn.onclick = function () {
+          var t = inp.value.trim();
+          state.ans[vk] = t;
+          state.ans[rk] = (t.toLowerCase() === String(it.a).trim().toLowerCase());
           save();
-          render();
-              row.appendChild(inp);
-        row.appendChild(chk);
+          draw();
+        };
+        row.appendChild(inp);
+        row.appendChild(btn);
         q.appendChild(row);
-        if (state.answers[rk] === true) q.appendChild(el("div", "ok", "Correct: " + item.a));
-        else if (state.answers[rk] === false) q.appendChild(el("div", "bad", "Expected: " + item.a));
+        if (state.ans[rk] === true) q.appendChild(el("div", "ok", "Correct: " + it.a));
+        if (state.ans[rk] === false) q.appendChild(el("div", "bad", "Expected: " + it.a));
         box.appendChild(q);
-    function render() {
-      const app = document.getElementById("app");
+      });
+    }
+    function draw() {
+      var nav = document.getElementById("tabs");
+      nav.innerHTML = "";
+      TABS.forEach(function (p) {
+        var b = el("button", state.tab === p[0] ? "active" : "", p[1]);
+        b.type = "button";
+        b.onclick = function () { state.tab = p[0]; save(); draw(); };
+        nav.appendChild(b);
+      });
+      score();
+      var app = document.getElementById("app");
       app.innerHTML = "";
-      renderTabs();
-      updateScore();
-
-      if (!window.DATA) {
-        const c = el("div", "card");
-        c.appendChild(el("div", "q-title", "data.js not loaded yet."));
-        c.appendChild(el("div", "sub", "Create data.js next to index.html starting with: window.DATA = {"));
-        app.appendChild(c);
+      var D = window.DATA;
+      if (!D) {
+        var err = el("div", "card");
+        err.appendChild(el("div", "q-title", "data.js did not load"));
+        err.appendChild(el("div", "sub", "Check that data.js is in the main folder and starts with window.DATA = {"));
+        app.appendChild(err);
         return;
-            const D = window.DATA;
+      }
+      var c = el("div", "card");
       if (state.tab === "wordlist") {
-        const c = el("div", "card");
-        const bar = el("div", "toolbar");
-        bar.appendChild(el("strong", "", "The Most Important Vocabulary"));
-        const s = el("input");
-        s.type = "text";
-        s.placeholder = "Filter words...";
-        const g = el("div", "grid");
-        function draw(q) {
-          g.innerHTML = "";
-          D.wordlist.filter(function (w) { return w.toLowerCase().includes(q); })
-            .forEach(function (w) { g.appendChild(el("div", "word", w)); });
-        }
-        s.oninput = function () { draw(s.value.toLowerCase()); };
-        bar.appendChild(s);
-        c.appendChild(bar);
+        var g = el("div", "grid");
+        D.wordlist.forEach(function (w) { g.appendChild(el("div", "word", w)); });
         c.appendChild(g);
-        draw("");
-        app.appendChild(c);
       } else if (state.tab === "vocab") {
-        const units = Object.keys(D.vocab);
-        if (!units.includes(state.unit)) state.unit = units.at(0);
-        const c = el("div", "card");
-        const bar = el("div", "toolbar");
-        bar.appendChild(el("strong", "", "Vocabulary Exercises"));
-        bar.appendChild(makeSelect(units, state.unit, function (v) { state.unit = v; save(); render(); }));
+        var u = Object.keys(D.vocab);
+        if (u.indexOf(state.unit) === -1) state.unit = u[0];
+        var bar = el("div", "toolbar");
+        bar.appendChild(el("strong", "", "Vocabulary"));
+        bar.appendChild(pickBox(u, state.unit, function (v) { state.unit = v; save(); draw(); }));
         c.appendChild(bar);
-        appendMCQs(c, D.vocab[state.unit], "v_" + state.unit);
-        app.appendChild(c);
+        addMCQ(c, D.vocab[state.unit], "v_" + state.unit);
       } else if (state.tab === "grammar") {
-        const units = Object.keys(D.grammar.units);
-        if (!units.includes(state.gUnit)) state.gUnit = units.at(0);
-        const nc = el("div", "card");
-        nc.appendChild(el("strong", "", "Grammar Summary"));
-        const ul = el("ul");
-        D.grammar.notes.forEach(function (n) { ul.appendChild(el("li", "", n)); });
+        var gu = Object.keys(D.grammar.units);
+        if (gu.indexOf(state.gUnit) === -1) state.gUnit = gu[0];
+        var bar2 = el("div", "toolbar");
+        bar2.appendChild(el("strong", "", "Grammar"));
+        bar2.appendChild(pickBox(gu, state.gUnit, function (v) { state.gUnit = v; save(); draw(); }));
+        c.appendChild(bar2);
+        addMCQ(c, D.grammar.units[state.gUnit].mcq, "gm_" + state.gUnit);
+        addFill(c, D.grammar.units[state.gUnit].fill, "gf_" + state.gUnit);
+      } else if (state.tab === "novel") {
+        addMCQ(c, D.novel.mcq, "nov");
+        D.novel.qa.forEach(function (x, i) {
+          var d = el("details");
+          d.appendChild(el("summary", "", (i + 1) + ". " + x.q));
+          d.appendChild(el("p", "", x.a));
+          c.appendChild(d);
+        });
+      } else if (state.tab === "exams") {
+        var ex = Object.keys(D.exams);
+        if (ex.indexOf(state.exam) === -1) state.exam = ex[0];
+        var bar3 = el("div", "toolbar");
+        bar3.appendChild(el("strong", "", "General Exams"));
+        bar3.appendChild(pickBox(ex, state.exam, function (v) { state.exam = v; save(); draw(); }));
+        c.appendChild(bar3);
+        addMCQ(c, D.exams[state.exam], "ex_" + state.exam);
+      } else if (state.tab === "listening") {
+        D.listening.forEach(function (x) {
+          var d = el("details");
+          d.open = true;
+          d.appendChild(el("summary", "", x.title));
+          d.appendChild(el("p", "", x.text));
+          c.appendChild(d);
+        });
+      } else if (state.tab === "paragraphs") {
+        D.paragraphs.forEach(function (x) {
+          var d = el("details");
+          d.open = true;
+          d.appendChild(el("summary", "", x.title));
+          d.appendChild(el("p", "", x.text));
+          c.appendChild(d);
+             } else {
+        c.appendChild(el("pre", "", D.answerkey));
+          app.appendChild(c);
+        document.getElementById("resetBtn").onclick = function () {
+      state.ans = {};
+      save();
+      draw();
+    };
+    draw();
+  </script>
+</body>
+</html>
+
+  
