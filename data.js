@@ -22,70 +22,126 @@ window.DATA = {
       { q: "Computers can ( ... ) the way we study.", o: ["do", "care", "learn", "organize"], a: 3 },
       { q: "The lion is a very ( ... ) animal.", o: ["solar", "powerful", "weak", "curious"], a: 1 },
       { q: "She speaks English well, ( ... ) when she gives a speech.", o: ["especially", "happily", "sadly", "lately"], a: 0 },
-      { q: "Teachers use ( ... ) to help students learn.", o: ["cafeteria", "digital tools", "basketball court", "gym"], a: 1 },
-      { q: "We can ( ... ) with friends through messages.", o: ["write", "communicate", "make", "experiment"], a: 1 },
-      { q: "Online learning can ( ... ) lessons for each student.", o: ["personalize", "come", "improve", "imagine"], a: 0 },
-      { q: "Amal never tells lies. She is very ( ... ).", o: ["untrue", "reliable", "enthusiastic", "false"], a: 1 },
-      { q: "She likes to study alone because she is ( ... ).", o: ["curious", "independent", "cheerful", "imaginative"], a: 1 },
-      { q: "Reading books adds to your ( ... ).", o: ["cafeteria", "knowledge", "art studio", "experiment"], a: 1 },
-      { q: "Many schools use ( ... ) for lessons.", o: ["opportunities", "online platforms", "sports field", "gym"], a: 1 },
-      { q: "The program gives many ( ... ) to learn new skills.", o: ["people", "opportunities", "courts", "students"], a: 1 },
-      { q: "The book is now ( ... ) in the library.", o: ["available", "expensive", "cheap", "active"], a: 0 },
-      { q: "The school will ( ... ) a big event next month.", o: ["go", "learn", "cost", "host"], a: 3 },
-      { q: "Students meet on a ( ... ) basis to practice.", o: ["late", "regular", "patient", "volunteer"], a: 1 },
-      { q: "We must ( ... ) the class trip to the museum.", o: ["organize", "study", "learn", "pass"], a: 0 },
-      { q: "Going to a/an ( ... ) is common for most children.", o: ["change", "normal school", "global climate", "experiment"], a: 1 },
-      { q: "Schools ( ... ) books to students for homework.", o: ["study", "learn", "buy", "provide"], a: 3 },
-      { q: "You need to fill out an ( ... ) to join.", o: ["cafeteria", "application form", "basketball court", "volunteer"], a: 1 },
-      { q: "The project helped students make new ( ... ).", o: ["activities", "cafeterias", "connections", "global climate"], a: 2 },
-      { q: "Internet ( ... ) allow people to meet online.", o: ["solar power", "online platforms", "gym", "basketball"], a: 1 },
-      { q: "She is good ( ... ) at solving math problems.", o: ["especially", "quickly", "happily", "sadly"], a: 0 },
-      { q: "A strong internet signal is very ( ... ).", o: ["reliable", "clever", "active", "worried"], a: 0 },
-      { q: "He will ( ... ) a science club for his friends.", o: ["organize", "go", "play", "do"], a: 0 },
-      { q: "You can study anytime if lessons are ( ... ) online.", o: ["quick", "available", "clever", "fast"], a: 1 },
-      { q: "Teachers can ( ... ) extra help for students.", o: ["learn", "sell", "buy", "provide"], a: 3 },
-      { q: "The ( ... ) helps students learn faster.", o: ["cafeterias", "digital tools", "sports field", "gyms"], a: 1 },
-      { q: "The new ( ... ) in the gym helps us train better.", o: ["energy", "equipment", "volunteer", "curiosity"], a: 1 },
-      { q: "The play will be shown in the ( ... ).", o: ["drama studio", "cafeteria", "science lab", "sports field"], a: 0 },
-      { q: "Football is a/an ( ... ) sport.", o: ["indoor", "private", "special", "outdoor"], a: 3 },
-      { q: "I want to ( ... ) my English speaking skills.", o: ["invent", "attend", "reduce", "improve"], a: 3 },
-      { q: "A good teacher shares both experience and ( ... ).", o: ["knowledge", "cafeteria", "imagination", "sports field"], a: 0 },
-      { q: "Filling out a/an ( ... ) is the first step in joining the club.", o: ["sport", "application form", "basketball", "game"], a: 1 },
-      { q: "Children have natural ( ... ) about animals.", o: ["curiosity", "cafeteria", "court", "experiment"], a: 0 },
-      { q: "She is a/an ( ... ) teacher with many years of work.", o: ["inexperienced", "experienced", "solar", "free"], a: 1 },
-      { q: "I enjoy coming to school because all our teachers are ( ... ) and friendly.", o: ["impatient", "unkind", "lazy", "enthusiastic"], a: 3 },
-      { q: "Our school building is very big and our classrooms are ( ... ) and modern.", o: ["ancient", "old", "dark", "bright"], a: 3 },
-      { q: "Our school has an art studio, a drama studio, and a fantastic science ( ... ).", o: ["cafeteria", "laboratory", "studio", "playground"], a: 1 },
-      { q: "I really enjoy all the different ( ... ) I can study at school.", o: ["subjects", "sports", "rooms", "breaks"], a: 0 },
-      { q: "I like our school and the classes are never ( ... ).", o: ["interesting", "boring", "nice", "good"], a: 1 },
-      { q: "In social ( ... ), we learned about our history.", o: ["books", "schools", "studies", "classes"], a: 2 },
-      { q: "Renewable ( ... ) never runs out.", o: ["climate", "weather", "subject", "energy"], a: 3 },
-      { q: "At school, I ( ... ) a project about pollution.", o: ["went", "played", "did", "made"], a: 2 },
-      { q: "I made a stove out of a ( ... ) box!", o: ["newspaper", "energy", "class", "pizza"], a: 3 },
-      { q: "( ... ) power comes from the sun.", o: ["Still", "Solar", "Social", "Sad"], a: 1 },
-      { q: "The students went to the ( ... ) to paint pictures.", o: ["gym", "art studio", "sports field", "cafeteria"], a: 1 },
-      { q: "The school team plays matches on the ( ... ).", o: ["science lab", "cafeteria", "basketball court", "class"], a: 2 },
-      { q: "The microscope is a piece of ( ... ) used in science.", o: ["cafeteria", "equipment", "studio", "imagination"], a: 1 },
-      { q: "We practice acting in the ( ... ).", o: ["science lab", "art studio", "cafeteria", "drama studio"], a: 3 },
-      { q: "Students use computers in the ( ... ).", o: ["technology room", "cafeteria", "basketball court", "common area"], a: 0 }
+      { q: "Teachers use ( ... ) to help students learn.", o: ["cafeteria", "digital tools", "basketball court", "gym"], a: 1 }
     ],
     "Unit 2 - Health and Wellbeing": [
       { q: "The children were very ( ... ) about the school trip.", o: ["sleepy", "excited", "clever", "active"], a: 1 },
       { q: "She was ( ... ) about her sick friend.", o: ["good", "tall", "fine", "concerned"], a: 3 },
       { q: "People celebrate their ( ... ) with songs and dances.", o: ["exams", "traditions", "sports field", "curiosity"], a: 1 },
       { q: "Every country has its own ( ... ).", o: ["national dish", "cafeteria", "experiment", "imagination"], a: 0 },
-      { q: "Weddings and birthdays are special ( ... ).", o: ["cafeterias", "occasions", "dishes", "holidays"], a: 1 },
-      { q: "Farmers ( ... ) vegetables for the market.", o: ["produce", "eat", "buy", "sell"], a: 0 },
-      { q: "The cook followed the ( ... ) to make the cake.", o: ["cafeteria", "recipe", "restaurant", "birthday"], a: 1 },
-      { q: "Tomatoes and milk are healthy ( ... ).", o: ["dishes", "breakfast", "dinner", "ingredients"], a: 3 },
-      { q: "People live together in a/an ( ... ).", o: ["cafeteria", "society", "experiment", "activity"], a: 1 },
-      { q: "The leaflet had a ( ... ) of healthy food choices.", o: ["wide range", "cafeteria", "imagination", "restaurant"], a: 0 },
-      { q: "Daily life can get busy with school, homework, clubs, and ( ... ).", o: ["plates", "plants", "chores", "planets"], a: 2 },
-      { q: "Sometimes it can ( ... ) as if there isn't enough time to think about health.", o: ["feel", "fall", "finish", "fill"], a: 0 },
-      { q: "If you start good ( ... ) when you are young, it is easier to keep doing them as you get older.", o: ["hits", "helps", "hats", "habits"], a: 3 },
-      { q: "She joined a yoga class to ( ... ) her stress.", o: ["grow", "overcome", "increase", "see"], a: 1 },
-      { q: "The doctor offered good health ( ... ).", o: ["field", "nurse", "imagination", "advice"], a: 3 },
-      { q: "The coach told the team to take one ( ... ) at a time.", o: ["goal", "step", "imagination", "playground"], a: 1 },
-      { q: "You can ( ... ) the game with your classmates.", o: ["join in", "go", "come", "make"], a: 0 },
-      { q: "People need to ( ... ) air to live.", o: ["make", "invent", "breathe", "pollute"], a: 2 },
-      { q: "The runners will ( ... ) in the race.", o: ["complete", "compete", "grow", "do"], a: 1 },
+      { q: "Weddings and birthdays are special ( ... ).", o: ["cafeterias", "occasions", "dishes", "holidays"], a: 1 }
+    ],
+    "Unit 3 - Me and my world": [
+      { q: "Do you ( ... ) with your teacher's idea?", o: ["reply", "give", "agree", "understand"], a: 2 },
+      { q: "Sometimes children ( ... ) with each other about games.", o: ["play", "disagree", "shape", "develop"], a: 1 },
+      { q: "We learn about countries and maps in ( ... ) class.", o: ["customs", "geography", "stereotype", "gallery"], a: 1 },
+      { q: "A small hill is not as tall as a ( ... ).", o: ["mountain", "street", "detail", "canal"], a: 0 },
+      { q: "Fatma's ( ... ) is very kind and funny.", o: ["gallery", "profile", "culture", "personality"], a: 3 }
+    ],
+    "Unit 4 - Let's explore": [
+      { q: "The museum showed beautiful ( ... ) by famous artists.", o: ["directions", "paintings", "climates", "customs"], a: 1 },
+      { q: "The Mona Lisa and the Starry Night are famous ( ... ).", o: ["masterpieces", "seasons", "industries", "borders"], a: 0 },
+      { q: "Some rich people are art ( ... ) who buy expensive works.", o: ["collectors", "presidents", "profiles", "climates"], a: 0 },
+      { q: "The science center held special ( ... ) of space photos.", o: ["exhibitions", "borders", "hobbies", "capitals"], a: 0 },
+      { q: "Old gold and jewels are considered ( ... ) of history.", o: ["industries", "personalities", "jokes", "treasures"], a: 3 }
+    ],
+    "Unit 5 - Air Travel": [
+      { q: "Travelers put their bags in a ( ... ) at the airport.", o: ["plastic tray", "conditions", "invention", "staff"], a: 0 },
+      { q: "The guard checked my bag with a ( ... ).", o: ["popular", "metal detector", "carbon", "success"], a: 1 },
+      { q: "Bags go through a/an ( ... ) to check inside.", o: ["scientist", "x-ray machine", "passengers", "staff"], a: 1 },
+      { q: "The teacher gave clear ( ... ) to the class.", o: ["competition", "century", "instructions", "location"], a: 2 },
+      { q: "The team made great ( ... ) in their project.", o: ["luggage", "destination", "progress", "announcement"], a: 2 }
+    ]
+  },
+  grammar: {
+    notes: [
+      "Unit 1 - Present perfect (have/has + P.P) vs Past simple (verb + ed / irregular).",
+      "Unit 2 - Second conditional: If + past simple, would / could + inf.",
+      "Unit 3 - Comparative adjectives (-er / more / less + than) and as + adj + as.",
+      "Unit 4 - Past perfect: had + P.P.",
+      "Unit 5 - Be/Get used to + verb-ing; Although / Despite / However."
+    ],
+    units: {
+      "Unit 1": {
+        mcq: [
+          { q: "He ( ... ) to Canada. He isn't in Egypt.", o: ["has been", "has had", "has gone", "have gone"], a: 2 },
+          { q: "She has lived in Aswan ( ... ) 14 years.", o: ["for", "since", "already", "ever"], a: 0 },
+          { q: "Amr hasn't ( ... ) homework yet.", o: ["finish", "finishes", "finishing", "finished"], a: 3 }
+        ],
+        fill: [
+          { q: "John .......... (not call) me recently.", a: "hasn't called" },
+          { q: "They .......... (buy) a new car last month.", a: "bought" }
+        ]
+      },
+      "Unit 2": {
+        mcq: [
+          { q: "If they were more careful, they ( ... ) make that mistake.", o: ["will not", "have", "wouldn't", "did not"], a: 2 },
+          { q: "If I ( ... ) you, I would not do that.", o: ["were", "am", "have", "will be"], a: 0 }
+        ],
+        fill: [
+          { q: "If I had much money, I .......... (will) buy a car.", a: "would" },
+          { q: "If I .......... (am) American, I could speak English well.", a: "were" }
+        ]
+      },
+      "Unit 3": {
+        mcq: [
+          { q: "He is as ( ... ) his sister.", o: ["clever", "clever as", "like", "so"], a: 1 },
+          { q: "The weather today is as ( ... ) it was yesterday.", o: ["good as", "much", "good", "a good"], a: 0 }
+        ],
+        fill: [
+          { q: "She is much .......... (tall) than her younger brother.", a: "taller" },
+          { q: "Hala is as tall .......... (so) her brother.", a: "as" }
+        ]
+      },
+      "Unit 4": {
+        mcq: [
+          { q: "By the time I arrived, they ( ... ) already left.", o: ["had", "have", "will have", "would have"], a: 0 },
+          { q: "She ( ... ) finished her work before the meeting started.", o: ["has", "have", "can have", "had"], a: 3 }
+        ],
+        fill: [
+          { q: "Amal went to the doctor after she .......... (be) ill for a month.", a: "had been" },
+          { q: "Ahmed watched TV after he .......... (has) lunch.", a: "had had" }
+        ]
+      },
+      "Unit 5": {
+        mcq: [
+          { q: "We ( ... ) get used to the new rules soon.", o: ["be", "are", "got", "will"], a: 3 },
+          { q: "I ( ... ) used to traveling by train.", o: ["am", "getting", "be", "will"], a: 0 }
+        ],
+        fill: [
+          { q: "The test was difficult. .......... (Although), I passed.", a: "However" },
+          { q: "I am used to .......... (walk) to school.", a: "walking" }
+        ]
+      }
+    }
+  },
+  novel: {
+    mcq: [
+      { q: "Gulliver's medical business failed because some doctors in London were .......... .", o: ["not honest", "not kind", "better than him", "cheaper"], a: 0 },
+      { q: "The people of Lilliput were unusual because they were very .......... .", o: ["very sad", "very happy", "very big", "very small"], a: 3 },
+      { q: "The sailors on the Adventure didn't go back for Gulliver because a .......... was chasing them.", o: ["pirate", "giant", "farmer", "shark"], a: 1 },
+      { q: "The people on Laputa spent their days .......... .", o: ["singing", "dancing", "eating", "doing experiments"], a: 3 }
+    ],
+    qa: [
+      { q: "How old was Gulliver when he went to university? What does this tell you about him?", a: "He was only 14 years old when he went to university. This tells us that he was very smart and hard-working." },
+      { q: "Where and when was Gulliver born?", a: "He was born in England in 1661." },
+      { q: "How are the people of Lilliput different from the people of Brobdingnag?", a: "The people of Lilliput are tiny, while the people of Brobdingnag are giants." }
+    ]
+  },
+  exams: {
+    "Exam 1": [
+      { q: "The microscope is a piece of .......... used in science.", o: ["cafeteria", "imagination", "drama studio", "equipment"], a: 3 },
+      { q: "People need to .......... air to live.", o: ["make", "invent", "breathe", "pollute"], a: 2 },
+      { q: "The desert has a dry and sandy .......... .", o: ["population", "climate", "construction", "landscape"], a: 3 }
+    ]
+  },
+  listening: [
+    { title: "Exam 1", text: "Omar and his sister Layla went to the zoo last weekend. They saw lions, elephants, and giraffes." },
+    { title: "Exam 2", text: "Jack is eating a juicy red apple. The apple is sweet and crunchy." }
+  ],
+  paragraphs: [
+    { title: "1 - Your school", text: "My school is a happy place where I learn many new things every day." },
+    { title: "2 - Free time activities", text: "In my free time, I like to do many fun activities." }
+  ],
+  answerkey: "Unit 1: 1-b 2-d 3-b 4-a 5-b\nUnit 2: 1-b 2-d 3-b 4-a 5-b\nUnit 3: 1-c 2-b 3-b 4-a 5-d\nUnit 4: 1-b 2-a 3-a 4-a 5-d\nUnit 5: 1-a 2-b 3-b 4-c 5-c"
+};
