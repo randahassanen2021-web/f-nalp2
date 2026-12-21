@@ -218,9 +218,13 @@
         addMCQ(c, D.exams[state.exam], "ex_" + state.exam);
       } else if (state.tab === "listening") {
         D.listening.forEach(function (x) {
-                c.appendChild(d);
-     });
-   } else if (state.tab === "paragraphs") {
+          var d = el("details");
+          d.open = true;
+          d.appendChild(el("summary", "", x.title));
+          d.appendChild(el("p", "", x.text));
+          c.appendChild(d);
+        });
+      } else if (state.tab === "paragraphs") {
           var d = el("details");
           d.open = true;
           d.appendChild(el("summary", "", x.title));
