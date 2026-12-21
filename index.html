@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello! Plus 2 & Gulliver's Travels — Interactive Revision</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #64748b;
+      --primary: #d91b7c;
+      --primary-soft: #fce7f3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { font-size: 1.15rem; margin: 0; }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    nav button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    nav button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main { padding: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    select, input[type="text"], textarea {
+      font: inherit;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .q {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .q:first-child { border-top: 0; }
+    .q-title { font-weight: 600; margin-bottom: 8px; }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .opt {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+    .inline-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .fb { font-size: 0.85rem; font-weight: 600; margin-top: 6px; }
+    .fb.ok { color: var(--ok); }
+    .fb.bad { color: var(--bad); }
+    .wordlist {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .word {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      background: #fafafa;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    details summary { cursor: pointer; font-weight: 600; }
+    pre.key {
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h1>Hello! Plus 2 &amp; Gulliver's Travels — Final Revision</h1>
+          <div class="sub">Prep 2 • First Term • English-Only Interactive Study Sheet</div>
+        </div>
+        <div class="stats">
+          <span class="pill" id="scorePill">Score: 0 / 0</span>
+          <button class="btn" id="resetBtn">Reset Progress</button>
+        </div>
+      </div>
+      <nav id="tabs"></nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="app"></main>
+
+  <script>
+    const TABS = [
+      { id: "wordlist", label: "Word List" },
+      { id: "vocab", label: "Vocabulary" },
+      { id: "grammar", label: "Grammar" },
+      { id: "novel", label: "Gulliver's Travels" },
+      { id: "exams", label: "General Exams" },
+      { id: "listening", label: "Listening Texts" },
+      { id: "paragraphs", label: "Paragraphs" },
+      { id: "answerkey", label: "Answer Key" }
+    ];
+
+    const DATA = {
+      wordlist: [
+        "teachers","teens","traditions","classmates","health","pen pal","Ancient Egypt","impact",
+        "cafeteria","continent","engines","rules","boarding pass","issues","fantastic","gliders",
+        "artist","average","active","workout","built environment","security","experience","global",
+        "hand luggage","technology","informal","education","arrivals","construction","laboratories","confident",
+        "hobbies","movements","impressive","chess","society","wellbeing","jokes","biplane",
+        "art","aviation","gate","worry","presents","system","coast","slightly",
+        "art club","join","survey","formation","fuel","business","curious","focus","terminal","dust",
+        "stress","opportunities","lifestyle","airline","annual","problem","balance","tropical",
+        "departure","customs","fitness","expert","after-school club","blame","rainfall","common area",
+        "students","interests","generous","masterpieces","release","renewable","semester","author",
+        "population","routes","photography","information","hot-air balloon","check-in","leaflet","climate change",
+        "president","breathe","exercise","stereotypes","service","regions","science","solar power",
+        "crowded","border","culture","negative","enthusiastic","goods","progress","improve",
+        "habit","seaports","serious","gallery","online","volunteer","air travel","competition",
+        "sailor","official","virtual reality","trust","announcement"
+      ],
+      vocab: {
+        "Unit 1 - School life": [
+          { q: "Good ( ... ) helps people learn and grow.", o: ["cafeteria", "education", "experiment", "art studio"], a: 1 },
+          { q: "Computers can ( ... ) the way we study.", o: ["do", "care", "learn", "organize"], a: 3 },
+          { q: "The lion is a very ( ... ) animal.", o: ["solar", "powerful", "weak", "curious"], a: 1 },
+          { q: "She speaks English well, ( ... ) when she gives a speech.", o: ["especially", "happily", "sadly", "lately"], a: 0 },
+          { q: "Teachers use ( ... ) to help students learn.", o: ["cafeteria", "digital tools", "basketball court", "gym"], a: 1 }
+        ],
+        "Unit 2 - Health and Wellbeing": [
+          { q: "The children were very ( ... ) about the school trip.", o: ["sleepy", "excited", "clever", "active"], a: 1 },
+          { q: "She was ( ... ) about her sick friend.", o: ["good", "tall", "fine", "concerned"], a: 3 },
+          { q: "People celebrate their ( ... ) with songs and dances.", o: ["exams", "traditions", "sports field", "curiosity"], a: 1 },
+          { q: "Every country has its own ( ... ).", o: ["national dish", "cafeteria", "experiment", "imagination"], a: 0 },
+          { q: "Weddings and birthdays are special ( ... ).", o: ["cafeterias", "occasions", "dishes", "holidays"], a: 1 }
+        ],
+        "Unit 3 - Me and my world": [
+          { q: "Do you ( ... ) with your teacher's idea?", o: ["reply", "give", "agree", "understand"], a: 2 },
+          { q: "Sometimes children ( ... ) with each other about games.", o: ["play", "disagree", "shape", "develop"], a: 1 },
+          { q: "We learn about countries and maps in ( ... ) class.", o: ["customs", "geography", "stereotype", "gallery"], a: 1 },
+          { q: "A small hill is not as tall as a ( ... ).", o: ["mountain", "street", "detail", "canal"], a: 0 },
+          { q: "Fatma's ( ... ) is very kind and funny.", o: ["gallery", "profile", "culture", "personality"], a: 3 }
+        ],
+        "Unit 4 - Let's explore": [
+          { q: "The museum showed beautiful ( ... ) by famous artists.", o: ["directions", "paintings", "climates", "customs"], a: 1 },
+          { q: "The Mona Lisa and the Starry Night are famous ( ... ).", o: ["masterpieces", "seasons", "industries", "borders"], a: 0 },
+          { q: "Some rich people are art ( ... ) who buy expensive works.", o: ["collectors", "presidents", "profiles", "climates"], a: 0 },
+          { q: "The science center held special ( ... ) of space photos.", o: ["exhibitions", "borders", "hobbies", "capitals"], a: 0 },
+          { q: "Old gold and jewels are considered ( ... ) of history.", o: ["industries", "personalities", "jokes", "treasures"], a: 3 }
+        ],
+        "Unit 5 - Air Travel": [
+          { q: "Travelers put their bags in a ( ... ) at the airport.", o: ["plastic tray", "conditions", "invention", "staff"], a: 0 },
+          { q: "The guard checked my bag with a ( ... ).", o: ["popular", "metal detector", "carbon", "success"], a: 1 },
