@@ -107,47 +107,66 @@ function draw() {
   updateScore();
   var app = document.getElementById("app");
   app.innerHTML = "";
-  var D = window.DATA;
+  var D = window.DATA || {};
   var c = el("div", "card");
   if (state.tab === "wordlist") {
-    var g = el("div", "grid");
-    D.wordlist.forEach(function (w) { g.appendChild(el("div", "word", w)); });
-    c.appendChild(g);
+    var words = D.wordlist || [];
+    if (!words.length) {
+      c.appendChild(el("div", "sub", "No items found in DATA.wordlist"));
+    } else {
+      var g = el("div", "grid");
+      words.forEach(function (w) { g.appendChild(el("div", "word", w)); });
+      c.appendChild(g);
+    }
   } else if (state.tab === "vocab") {
-    var u = Object.keys(D.vocab);
-    if (u.indexOf(state.unit) === -1) state.unit = u[0];
-    var b1 = el("div", "toolbar");
-    b1.appendChild(el("strong", "", "Vocabulary"));
-    b1.appendChild(makeSel(u, state.unit, function (v) { state.unit = v; save(); draw(); }));
-    c.appendChild(b1);
-    addMCQ(c, D.vocab[state.unit], "v_" + state.unit);
+    var u = Object.keys(D.vocab || {});
+    if (!u.length) {
+      c.appendChild(el("div", "sub", "No items found in DATA.vocab"));
+    } else {
+      if (u.indexOf(state.unit) === -1) state.unit = u[0];
+      var b1 = el("div", "toolbar");
+      b1.appendChild(el("strong", "", "Vocabulary"));
+      b1.appendChild(makeSel(u, state.unit, function (v) { state.unit = v; save(); draw(); }));
+      c.appendChild(b1);
+      addMCQ(c, D.vocab[state.unit], "v_" + state.unit);
+    }
   } else if (state.tab === "grammar") {
-    var gu = Object.keys(D.grammar.units);
-    if (gu.indexOf(state.gUnit) === -1) state.gUnit = gu[0];
-    var b2 = el("div", "toolbar");
-    b2.appendChild(el("strong", "", "Grammar"));
-    b2.appendChild(makeSel(gu, state.gUnit, function (v) { state.gUnit = v; save(); draw(); }));
-    c.appendChild(b2);
-    addMCQ(c, D.grammar.units[state.gUnit].mcq, "gm_" + state.gUnit);
-    addFill(c, D.grammar.units[state.gUnit].fill, "gf_" + state.gUnit);
+    var unitsObj = (D.grammar && D.grammar.units) ? D.grammar.units : {};
+    var gu = Object.keys(unitsObj);
+    if (!gu.length) {
+      c.appendChild(el("div", "sub", "No items found in DATA.grammar.units"));
+    } else {
+      if (gu.indexOf(state.gUnit) === -1) state.gUnit = gu[0];
+      var b2 = el("div", "toolbar");
+      b2.appendChild(el("strong", "", "Grammar"));
+      b2.appendChild(makeSel(gu, state.gUnit, function (v) { state.gUnit = v; save(); draw(); }));
+      c.appendChild(b2);
+      addMCQ(c, unitsObj[state.gUnit].mcq, "gm_" + state.gUnit);
+      addFill(c, unitsObj[state.gUnit].fill, "gf_" + state.gUnit);
+    }
   } else if (state.tab === "novel") {
-    addMCQ(c, D.novel.mcq, "nov");
-    D.novel.qa.forEach(function (x, i) {
+    var nov = D.novel || {};
+    addMCQ(c, nov.mcq || [], "nov");
+    (nov.qa || []).forEach(function (x, i) {
       var d = el("details");
       d.appendChild(el("summary", "", (i + 1) + ". " + x.q));
       d.appendChild(el("p", "", x.a));
       c.appendChild(d);
     });
   } else if (state.tab === "exams") {
-    var ex = Object.keys(D.exams);
-    if (ex.indexOf(state.exam) === -1) state.exam = ex[0];
-    var b3 = el("div", "toolbar");
-    b3.appendChild(el("strong", "", "General Exams"));
-    b3.appendChild(makeSel(ex, state.exam, function (v) { state.exam = v; save(); draw(); }));
-    c.appendChild(b3);
-    addMCQ(c, D.exams[state.exam], "ex_" + state.exam);
+    var ex = Object.keys(D.exams || {});
+    if (!ex.length) {
+      c.appendChild(el("div", "sub", "No items found in DATA.exams"));
+    } else {
+      if (ex.indexOf(state.exam) === -1) state.exam = ex[0];
+      var b3 = el("div", "toolbar");
+      b3.appendChild(el("strong", "", "General Exams"));
+      b3.appendChild(makeSel(ex, state.exam, function (v) { state.exam = v; save(); draw(); }));
+      c.appendChild(b3);
+      addMCQ(c, D.exams[state.exam], "ex_" + state.exam);
+    }
   } else if (state.tab === "listening") {
-    D.listening.forEach(function (x) {
+    (D.listening || []).forEach(function (x) {
       var d = el("details");
       d.open = true;
       d.appendChild(el("summary", "", x.title));
@@ -155,7 +174,7 @@ function draw() {
       c.appendChild(d);
     });
   } else if (state.tab === "paragraphs") {
-    D.paragraphs.forEach(function (x) {
+    (D.paragraphs || []).forEach(function (x) {
       var d = el("details");
       d.open = true;
       d.appendChild(el("summary", "", x.title));
@@ -163,7 +182,7 @@ function draw() {
       c.appendChild(d);
     });
   } else {
-    c.appendChild(el("pre", "", D.answerkey));
+    c.appendChild(el("pre", "", D.answerkey || "No answer key found"));
   }
   app.appendChild(c);
 }
